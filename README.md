@@ -14,7 +14,7 @@ An end-to-end **Microsoft Power BI** analytics project built on a **Star Schema*
 | **`Dim_Customers.csv`** | Dimension | 55 | `CustomerID` (PK), `CustomerName`, `City` |
 | **`Dim_Products.csv`** | Dimension | 12 | `ProductID` (PK), `ProductName`, `Category`, `Cost` |
 
-* **Relationships:** Many-to-One (`* : 1`) single-direction filtering from `Dim_Customers[CustomerID]` and `Dim_Products[ProductID]` to `Fact_Sales`.
+* **Tables Included:** `Fact_Sales.csv` (2,500 rows), `Dim_Customers.csv` (55 rows), and `Dim_Products.csv` (12 rows), keyed by `CustomerID` and `ProductID`.
 * **Interactive Slicers:** `Month`, `Year`, `Category`, and `City`.
 
 ---

@@ -1,8 +1,7 @@
-# DAX Measures & Star Schema Reference
+# DAX Measures Reference
 
-Core DAX measures and data modeling patterns for `Sujit_Kumar_PowerBI_Task.pbix`.
+Core financial measures reflected in the `Sujit_Kumar_PowerBI_Task.pdf` dashboard visuals (`Total Sales`, `Total Profit`, `Profit Margin %`):
 
-## 1. Core Financial Measures
 ```dax
 Total Sales =
 SUMX(
@@ -21,32 +20,4 @@ Total Profit =
 
 Profit Margin % =
 DIVIDE([Total Profit], [Total Sales], 0)
-```
-
-## 2. Category Share & Time Intelligence Measures
-```dax
-Category Sales Share % =
-DIVIDE(
-    [Total Sales],
-    CALCULATE([Total Sales], ALL(Dim_Products[Category])),
-    0
-)
-
-MoM Sales Growth % =
-VAR PrevMonthSales =
-    CALCULATE([Total Sales], DATEADD('Calendar'[Date], -1, MONTH))
-RETURN
-    DIVIDE([Total Sales] - PrevMonthSales, PrevMonthSales, 0)
-```
-
-## 3. Customer Concentration (`Top 5 Customers`)
-```dax
-Customer Revenue Rank =
-RANKX(
-    ALL(Dim_Customers[CustomerName]),
-    [Total Sales],
-    ,
-    DESC,
-    DENSE
-)
 ```
